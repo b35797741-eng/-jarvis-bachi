@@ -39,7 +39,6 @@ function hablar() {
 
   const reconocimiento = new voz();
   reconocimiento.lang = "es-MX";
-
   reconocimiento.onresult = function(e) {
     const texto = e.results[0][0].transcript.toLowerCase();
     let respuesta = "Todavía estoy aprendiendo, operador.";
@@ -51,9 +50,10 @@ function hablar() {
     R.textContent = respuesta;
     const mensaje = new SpeechSynthesisUtterance(respuesta);
     mensaje.lang = "es-MX";
-    speechSynthesis.speak(mensaje);
-  };
-
+    mensaje.pitch = 0.75;
+    mensaje.rate = 0.90;
+    speechSynthesis.speak(mensaje); 
+  }
   reconocimiento.start();
 }
 </script>
