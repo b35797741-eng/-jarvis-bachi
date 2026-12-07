@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS 0.2</title>
+<style>
+body {
+  background: #07111f;
+  color: #00eaff;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+button {
+  background: #00eaff;
+  color: #07111f;
+  padding: 15px 25px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h1>JARVIS 0.2</h1>
+<p id="respuesta">Sistema listo, operador.</p>
+<button onclick="hablar()">HABLAR</button>
+
+<script>
+function hablar() {
+  const R = document.getElementById("respuesta");
+  const voz = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!voz) {
+    R.textContent = "El reconocimiento de voz no está disponible en este navegador.";
+    return;
+  }
+
+  const reconocimiento = new voz();
+  reconocimiento.lang = "es-MX";
+
+  reconocimiento.onresult = function(e) {
+    const texto = e.results[0][0].transcript.toLowerCase();
+    let respuesta = "Todavía estoy aprendiendo, operador.";
+
+    if (texto.includes("hola")) respuesta = "Hola, operador. Sistema JARVIS activo.";
+    if (texto.includes("tu nombre")) respuesta = "Soy JARVIS 0.2.";
+    if (texto.includes("generador")) respuesta = "¿Cómo va nuestro Generador Bachi?";
+
+    R.textContent = respuesta;
+    const mensaje = new SpeechSynthesisUtterance(respuesta);
+    mensaje.lang = "es-MX";
+    speechSynthesis.speak(mensaje);
+  };
+
+  reconocimiento.start();
+}
+</script>
+</body>
+</html>
